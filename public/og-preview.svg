@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#050507" />
+  <g opacity="0.22">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200" stroke="#222736" stroke-width="1"/>
+    <path d="M120 0V630M240 0V630M360 0V630M480 0V630M600 0V630M720 0V630M840 0V630M960 0V630M1080 0V630" stroke="#222736" stroke-width="1"/>
+  </g>
+  <rect x="64" y="64" width="1072" height="502" rx="24" fill="#0D0E14" stroke="#222736" stroke-width="2" />
+  <rect x="110" y="120" width="220" height="36" rx="18" fill="#141821" stroke="#C8FF00" stroke-opacity="0.5" />
+  <circle cx="134" cy="138" r="6" fill="#C8FF00" />
+  <text x="152" y="143" fill="#C8FF00" font-family="monospace" font-size="14" font-weight="600">DEVELOPER PORTFOLIO</text>
+  <text x="110" y="248" fill="#FFFFFF" font-family="sans-serif" font-size="72" font-weight="700" letter-spacing="-2">CODE. BUILD. SHIP.</text>
+  <text x="110" y="330" fill="#C8FF00" font-family="sans-serif" font-size="44" font-weight="700">Balakrishnan S.</text>
+  <text x="110" y="382" fill="#9BA3B4" font-family="sans-serif" font-size="26">B.Tech IT Student | Aspiring Software Developer</text>
+  <rect x="110" y="446" width="170" height="44" rx="10" fill="#C8FF00" />
+  <text x="142" y="474" fill="#050507" font-family="monospace" font-size="16" font-weight="700">ACROSS 6 SYSTEMS</text>
+  <rect x="300" y="446" width="210" height="44" rx="10" fill="#13161F" stroke="#00F0FF" stroke-opacity="0.6" />
+  <text x="330" y="474" fill="#00F0FF" font-family="monospace" font-size="16" font-weight="600">3D PROJECT ARCHIVE</text>
+  <circle cx="960" cy="315" r="130" stroke="#00F0FF" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 8" />
+  <circle cx="960" cy="315" r="96" fill="#13161F" stroke="#C8FF00" stroke-width="3" />
+  <text x="960" y="336" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="64" font-weight="700">BS.</text>
+</svg>
