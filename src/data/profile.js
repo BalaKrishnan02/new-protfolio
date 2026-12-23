@@ -1,6 +1,6 @@
 const env = import.meta.env;
 
-const githubUsername = (env.VITE_GITHUB_USERNAME || '').trim();
+const githubUsername = (env.VITE_GITHUB_USERNAME || 'BalaKrishnan02').trim();
 const githubUrl =
   (env.VITE_GITHUB_URL || '').trim() ||
   (githubUsername ? `https://github.com/${githubUsername}` : '');
@@ -35,6 +35,6 @@ export const PROFILE = {
     githubUsername,
     githubUrl,
     linkedinUrl: (env.VITE_LINKEDIN_URL || '').trim(),
-    email: (env.VITE_PUBLIC_EMAIL || '').trim(),
+    email: (env.VITE_PUBLIC_EMAIL || 'balakrishnan206k@gmail.com').trim(),
   },
 };

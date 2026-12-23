@@ -208,7 +208,9 @@ export function ContactSection() {
                 <p className="text-xs text-muted-400 leading-relaxed">
                   Active channel:{' '}
                   <span className="text-zinc-200 font-mono">
-                    {channel ? channel.provider.toUpperCase() : 'NOT CONFIGURED'}
+                    {channel
+                      ? `${channel.provider.toUpperCase()}${channel.recipient ? ` → ${channel.recipient}` : ''}`
+                      : 'NOT CONFIGURED'}
                   </span>
                   . Credentials remain strictly server-side or in environment configuration—never
                   hardcoded in client bundles.

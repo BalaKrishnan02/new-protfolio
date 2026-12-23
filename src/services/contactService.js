@@ -1,3 +1,5 @@
+import { PROFILE } from '../data/profile';
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function validateContactForm(fields) {
@@ -50,6 +52,13 @@ export function getConfiguredContactChannel() {
   }
   if (apiUrl) {
     return { provider: 'backend', endpoint: apiUrl };
+  }
+  if (PROFILE.links.email) {
+    return {
+      provider: 'formsubmit',
+      endpoint: `https://formsubmit.co/ajax/${encodeURIComponent(PROFILE.links.email)}`,
+      recipient: PROFILE.links.email,
+    };
   }
   return null;
 }
@@ -130,6 +139,45 @@ export async function submitContactMessage(payload) {
       throw new Error(errorText || 'EmailJS delivery failed. Please check service configuration.');
     }
     return { provider: 'EmailJS', confirmed: true };
+  }
+
+  if (channel.provider === 'formsubmit') {
+    const res = await fetch(channel.endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        name: sanitizedBody.fullName,
+        email: sanitizedBody.email,
+        company: sanitizedBody.company || 'Not specified',
+        subject: sanitizedBody.subject,
+        message: sanitizedBody.message,
+        _subject: `[Portfolio] ${sanitizedBody.subject} — ${sanitizedBody.fullName}`,
+        _replyto: sanitizedBody.email,
+        _template: 'table',
+        _captcha: 'false',
+        _honey: sanitizedBody.honeypot,
+      }),
+    });
+
+    const data = await res.json().catch(() => ({}));
+    const confirmed = res.ok && (data.success === true || data.success === 'true');
+
+    if (!confirmed) {
+      const msg = String(data.message || '');
+      if (msg.toLowerCase().includes('activat')) {
+        throw new Error(
+          `One-time activation needed: FormSubmit sent an activation link to ${channel.recipient}. Open that email, click "Activate Form", and submit again.`
+        );
+      }
+      throw new Error(
+        msg || 'FormSubmit could not confirm email delivery. Please verify and try again.'
+      );
+    }
+
+    return { provider: `FormSubmit (${channel.recipient})`, confirmed: true };
   }
 
   // Secure Backend / Serverless Function (/api/contact)
