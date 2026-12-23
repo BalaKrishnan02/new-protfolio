@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, FileText, FileWarning, GraduationCap, Briefcase } from 'lucide-react';
+import { X, Download, ExternalLink, FileText, FileWarning, GraduationCap, Briefcase } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { resolveAvailableResumeUrl } from '../utils/resume';
 
@@ -77,14 +77,25 @@ export function ResumeModal({ isOpen, onClose }) {
 
               <div className="flex items-center gap-2.5">
                 {pdfStatus === 'available' && resolvedUrl && (
-                  <a
-                    href={resolvedUrl}
-                    download="Balakrishnan_S_Resume.pdf"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-lime-neon text-obsidian font-mono text-xs font-bold hover:bg-white transition-colors"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>Download PDF</span>
-                  </a>
+                  <>
+                    <a
+                      href={resolvedUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-cyan-neon/50 bg-cyan-neon/10 text-cyan-neon font-mono text-xs font-semibold hover:bg-cyan-neon hover:text-obsidian transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Open Tab</span>
+                    </a>
+                    <a
+                      href={resolvedUrl}
+                      download="Balakrishnan_S_Resume.pdf"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-lime-neon text-obsidian font-mono text-xs font-bold hover:bg-white transition-colors"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Download PDF</span>
+                    </a>
+                  </>
                 )}
 
                 <button

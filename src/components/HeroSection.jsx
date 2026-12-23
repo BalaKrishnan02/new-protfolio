@@ -178,7 +178,7 @@ export function HeroSection({ onOpenResume, onDownloadResume, onScrollToProjects
                     Education
                   </p>
                   <p className="text-xs font-semibold text-white truncate mt-0.5">
-                    B.Tech IT — MVIT
+                    B.Tech IT • CGPA 7.56/10
                   </p>
                 </div>
               </div>
@@ -189,10 +189,10 @@ export function HeroSection({ onOpenResume, onDownloadResume, onScrollToProjects
                 </div>
                 <div className="min-w-0">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-muted-500">
-                    Internship
+                    Internships
                   </p>
                   <p className="text-xs font-semibold text-white truncate mt-0.5">
-                    AICTE Edunet Foundation
+                    Zidio & AICTE Edunet
                   </p>
                 </div>
               </div>

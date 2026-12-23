@@ -1,6 +1,6 @@
-// Skill matrix organized strictly by the 8 engineering categories.
-// No fabricated proficiency percentages, years, or unverified claims are rendered.
-// Customize or trim items inside each category's `items` array to match your exact resume.
+// Verified 8-category engineering matrix aligned strictly with Balakrishnan S.'s
+// ATS resume, GitHub repositories (github.com/BalaKrishnan02), and portfolio work.
+// No synthetic percentages or fabricated proficiency scores are shown.
 
 export const SKILL_CATEGORIES = [
   {
@@ -10,28 +10,27 @@ export const SKILL_CATEGORIES = [
     accent: 'lime',
     icon: 'Layout',
     summary:
-      'Component-driven user interfaces, responsive layouts, accessible interactions, and motion choreography.',
-    span: 'lg:col-span-2',
+      'Responsive, glassmorphic, and accessible user interfaces developed across internship and full-stack academic projects.',
     items: [
       {
-        name: 'React',
-        description: 'Reusable component architecture, hooks, and stateful UI flows.',
+        name: 'React & Vite',
+        description: 'Component-based SPAs including Acadex SIS, TrackNet, and RCM Insight.',
         icon: 'Atom',
       },
       {
+        name: 'HTML5 & CSS3',
+        description: 'Semantic layouts, responsive grid/flexbox systems, and custom styling.',
+        icon: 'Code2',
+      },
+      {
         name: 'Tailwind CSS',
-        description: 'Utility-first design tokens, dark themes, and responsive grid systems.',
+        description: 'Utility-first dark interfaces, design tokens, and mobile responsiveness.',
         icon: 'Palette',
       },
       {
         name: 'Framer Motion',
-        description: 'Spring-physics transitions, gesture dragging, and layout animations.',
+        description: 'Interactive animations, spring transitions, and 3D carousel choreography.',
         icon: 'Sparkles',
-      },
-      {
-        name: 'HTML5 & CSS3',
-        description: 'Semantic markup, flexbox/grid composition, and modern web standards.',
-        icon: 'Code2',
       },
     ],
   },
@@ -42,22 +41,21 @@ export const SKILL_CATEGORIES = [
     accent: 'cyan',
     icon: 'Server',
     summary:
-      'Application servers, validation pipelines, role-based workflows, and structured request handling.',
-    span: 'lg:col-span-1',
+      'Server-side application development using Java Spring Boot, Node.js/Express, and Python FastAPI.',
     items: [
       {
-        name: 'Node.js & Express',
-        description: 'RESTful routing, middleware validation, and serverless API endpoints.',
+        name: 'Java & Spring Boot',
+        description: 'Full-stack backend APIs, Spring Data JPA, and service modeling.',
         icon: 'Cpu',
       },
       {
-        name: 'Serverless Functions',
-        description: 'Stateless request handlers for secure form relay and secrets isolation.',
+        name: 'Node.js & Express',
+        description: 'REST routes, CRUD endpoints, and MongoDB-backed web portals.',
         icon: 'Webhook',
       },
       {
-        name: 'Authentication Flows',
-        description: 'Session handling, protected routes, and role-aware access control.',
+        name: 'FastAPI (Python)',
+        description: 'Lightweight Python backend services supporting ML and analytics flows.',
         icon: 'ShieldCheck',
       },
     ],
@@ -69,28 +67,27 @@ export const SKILL_CATEGORIES = [
     accent: 'lime',
     icon: 'Terminal',
     summary:
-      'Strongly-structured application logic across web scripting, object-oriented fundamentals, and queries.',
-    span: 'lg:col-span-1',
+      'Core programming, querying, and scripting languages verified across resume coursework and repositories.',
     items: [
       {
-        name: 'JavaScript (ES6+)',
-        description: 'Asynchronous programming, modular ESM, and browser DOM manipulation.',
-        icon: 'Braces',
-      },
-      {
         name: 'Java',
-        description: 'Object-oriented design, data structures, and academic software modeling.',
+        description: 'Object-oriented backend development, TNSIF Java backend tracks, and Spring Boot.',
         icon: 'Coffee',
       },
       {
-        name: 'Python',
-        description: 'Scripting, data processing workflows, and problem-solving automation.',
-        icon: 'FileCode2',
+        name: 'JavaScript (ES6+)',
+        description: 'Interactive browser logic, React apps, async APIs, and DOM manipulation.',
+        icon: 'Braces',
       },
       {
         name: 'SQL',
-        description: 'Relational queries, schema definitions, joins, and record filtering.',
+        description: 'Structured queries, relational joins, filtering, and data validation.',
         icon: 'Database',
+      },
+      {
+        name: 'Python & C / C++',
+        description: 'ML/ANPR data processing in Python and embedded ESP/Arduino firmware in C++.',
+        icon: 'FileCode2',
       },
     ],
   },
@@ -101,22 +98,21 @@ export const SKILL_CATEGORIES = [
     accent: 'cyan',
     icon: 'Database',
     summary:
-      'Structured data modeling for student records, hospital queues, billing ledgers, and civic tracking.',
-    span: 'lg:col-span-1',
+      'Relational and NoSQL database workflows supporting CRUD operations, analytics, and cloud clusters.',
     items: [
       {
-        name: 'MySQL',
-        description: 'Normalized relational schemas, foreign-key integrity, and indexed lookups.',
+        name: 'MySQL & RDBMS',
+        description: 'Relational table modeling, constraints, and structured SQL querying.',
         icon: 'TableProperties',
       },
       {
-        name: 'MongoDB',
-        description: 'Flexible document storage for JSON-first web applications.',
+        name: 'MongoDB & NoSQL',
+        description: 'Document collections and Mongoose/Atlas storage in Acadex and RCM.',
         icon: 'Layers',
       },
       {
-        name: 'Schema Modeling',
-        description: 'Designing entity relationships for multi-role information systems.',
+        name: 'Data Modeling & ETL',
+        description: 'Schema design, data warehousing fundamentals, and sensor data pipelines.',
         icon: 'GitFork',
       },
     ],
@@ -128,22 +124,21 @@ export const SKILL_CATEGORIES = [
     accent: 'lime',
     icon: 'Cloud',
     summary:
-      'Static edge hosting, serverless compute deployment, and environment-scoped configuration.',
-    span: 'lg:col-span-1',
+      'Cloud deployment platforms, AWS fundamentals, and real-time backend-as-a-service tooling.',
     items: [
       {
-        name: 'Vercel / Edge Hosting',
-        description: 'Zero-config frontend builds paired with serverless `/api` routes.',
+        name: 'AWS Fundamentals',
+        description: 'Core cloud architecture concepts for storage, compute, and analytics.',
         icon: 'Globe',
       },
       {
-        name: 'GitHub Pages',
-        description: 'Automated static site publishing from repository branches.',
+        name: 'Firebase',
+        description: 'Cloud-backed web app integration and real-time data synchronization.',
         icon: 'UploadCloud',
       },
       {
-        name: 'Environment Secrets',
-        description: 'Strict separation of public client variables and server-side keys.',
+        name: 'Vercel & GitHub Pages',
+        description: 'Live production hosting for React SPAs including Acadex, TrackNet, and RCM.',
         icon: 'Lock',
       },
     ],
@@ -155,23 +150,22 @@ export const SKILL_CATEGORIES = [
     accent: 'cyan',
     icon: 'Wrench',
     summary:
-      'Fast local bundling, source version control, linting, and collaborative debugging.',
-    span: 'lg:col-span-1',
+      'Daily engineering toolchain for coding, embedded prototyping, container packaging, and version control.',
     items: [
       {
-        name: 'Vite',
-        description: 'Instant HMR dev server and optimized Rollup production bundling.',
-        icon: 'Zap',
-      },
-      {
         name: 'Git & GitHub',
-        description: 'Branch workflows, commit hygiene, pull requests, and issue tracking.',
+        description: 'Version control, branching, repository management across 20+ public repos.',
         icon: 'GitBranch',
       },
       {
-        name: 'VS Code & DevTools',
-        description: 'ESLint diagnostics, network profiling, and responsive viewport inspection.',
+        name: 'VS Code & IntelliJ IDEA',
+        description: 'Full-stack Java, React, and Python debugging and code authoring.',
         icon: 'MonitorCog',
+      },
+      {
+        name: 'Arduino IDE & Docker',
+        description: 'ESP32/IoT sensor sketches and containerized backend deployment workflows.',
+        icon: 'Zap',
       },
     ],
   },
@@ -182,22 +176,21 @@ export const SKILL_CATEGORIES = [
     accent: 'lime',
     icon: 'Cable',
     summary:
-      'Consuming third-party REST APIs cleanly with graceful loading, error, and fallback states.',
-    span: 'lg:col-span-1',
+      'Connecting frontend interfaces with REST APIs, real-time GitHub telemetry, and email delivery services.',
     items: [
       {
         name: 'REST / JSON APIs',
-        description: 'Typed fetch wrappers, error boundaries, and asynchronous state management.',
+        description: 'Fetch/Axios client integration connecting React SPAs to Spring/Express backends.',
         icon: 'ArrowLeftRight',
       },
       {
         name: 'GitHub REST API',
-        description: 'Live repository metadata, language aggregation, and public activity feeds.',
+        description: 'Live public repository, language distribution, and event activity feeds.',
         icon: 'Github',
       },
       {
-        name: 'Email & Webhook Relay',
-        description: 'Confirmed delivery pipelines via EmailJS, Formspree, or Resend.',
+        name: 'Email & Form Relay',
+        description: 'Verified FormSubmit, Formspree, EmailJS, and Resend relay pipelines.',
         icon: 'MailCheck',
       },
     ],
@@ -209,27 +202,26 @@ export const SKILL_CATEGORIES = [
     accent: 'cyan',
     icon: 'Compass',
     summary:
-      'Maintainable architecture, accessible interfaces, defensive validation, and iterative delivery.',
-    span: 'lg:col-span-2',
+      'Structured development, testing, validation, and rapid hackathon delivery practices.',
     items: [
       {
-        name: 'Component Modularity',
-        description: 'Single-responsibility UI modules and centralized domain data layers.',
+        name: 'CRUD & Modular Design',
+        description: 'Clean separation of data models, API services, and reusable UI components.',
         icon: 'Blocks',
       },
       {
         name: 'Responsive & Accessible UI',
-        description: 'Keyboard navigation, focus states, semantic landmarks, and mobile parity.',
+        description: 'Mobile-first layouts, semantic HTML, and keyboard-accessible controls.',
         icon: 'Accessibility',
       },
       {
-        name: 'Input & Form Validation',
-        description: 'Client + server validation, spam honeypots, and explicit error feedback.',
+        name: 'Testing & Form Validation',
+        description: 'Structured input validation, spam guards, and verified API error handling.',
         icon: 'CheckCircle2',
       },
       {
-        name: 'Agile Prototyping',
-        description: 'Rapid hackathon-to-production iteration with user-centric refinement.',
+        name: 'Hackathon Prototyping',
+        description: '24-hour rapid prototyping from problem statement to working live demo.',
         icon: 'Rocket',
       },
     ],
