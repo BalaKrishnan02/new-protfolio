@@ -10,8 +10,6 @@ import {
   Github,
   Linkedin,
   Lock,
-  Copy,
-  Check,
   ExternalLink,
   Info,
 } from 'lucide-react';
@@ -38,7 +36,6 @@ export function ContactSection() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: 'idle', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const mountedAtRef = useRef(Date.now());
   const lastSubmittedAtRef = useRef(0);
@@ -151,64 +148,25 @@ export function ContactSection() {
 
               <div className="space-y-3 pt-2 border-t border-white/10">
                 {PROFILE.links.email ? (
-                  <div className="rounded-xl border border-white/10 bg-charcoal-950/80 p-3.5 space-y-3 hover:border-lime-neon/45 transition-colors">
-                    <a
-                      href={buildGmailComposeUrl(PROFILE.links.email, {
-                        subject: fields.subject,
-                        body: fields.message,
-                      })}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cursor="interactive"
-                      className="flex items-center gap-3 group"
-                    >
-                      <Mail className="w-4 h-4 text-lime-neon shrink-0" />
-                      <div className="min-w-0 flex-1">
-                        <p className="font-mono text-[10px] uppercase text-muted-500">
-                          Click Email to Send Message
-                        </p>
-                        <p className="text-xs sm:text-sm text-white underline decoration-lime-neon/50 underline-offset-4 group-hover:text-lime-neon transition-colors truncate">
-                          {PROFILE.links.email}
-                        </p>
-                      </div>
-                      <ExternalLink className="w-3.5 h-3.5 text-muted-500 group-hover:text-lime-neon shrink-0" />
-                    </a>
-
-                    <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          navigator.clipboard?.writeText(PROFILE.links.email).then(() => {
-                            setCopiedEmail(true);
-                            setTimeout(() => setCopiedEmail(false), 2000);
-                          });
-                        }}
-                        data-cursor="interactive"
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/15 bg-charcoal-900 font-mono text-[11px] text-zinc-200 hover:border-lime-neon/60 hover:text-lime-neon transition-colors"
-                      >
-                        {copiedEmail ? (
-                          <>
-                            <Check className="w-3 h-3 text-lime-neon" />
-                            <span className="text-lime-neon">Copied!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3 h-3" />
-                            <span>Copy Email</span>
-                          </>
-                        )}
-                      </button>
-
-                      <a
-                        href={`mailto:${PROFILE.links.email}`}
-                        data-cursor="interactive"
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/15 bg-charcoal-900 font-mono text-[11px] text-zinc-200 hover:border-cyan-neon/60 hover:text-cyan-neon transition-colors"
-                      >
-                        <Mail className="w-3 h-3" />
-                        <span>Mail App</span>
-                      </a>
+                  <a
+                    href={buildGmailComposeUrl(PROFILE.links.email, {
+                      subject: fields.subject,
+                      body: fields.message,
+                    })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="interactive"
+                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-charcoal-950/80 p-3.5 hover:border-lime-neon/50 transition-colors group"
+                  >
+                    <Mail className="w-4 h-4 text-lime-neon shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <p className="font-mono text-[10px] uppercase text-muted-500">Email</p>
+                      <p className="text-xs sm:text-sm text-white underline decoration-lime-neon/50 underline-offset-4 group-hover:text-lime-neon transition-colors truncate">
+                        {PROFILE.links.email}
+                      </p>
                     </div>
-                  </div>
+                    <ExternalLink className="w-3.5 h-3.5 text-muted-500 group-hover:text-lime-neon shrink-0" />
+                  </a>
                 ) : (
                   <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-charcoal-950/80 p-3.5">
                     <Mail className="w-4 h-4 text-muted-500 shrink-0" />
@@ -483,50 +441,24 @@ export function ContactSection() {
                   Protected by honeypot & validation checks
                 </span>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  {PROFILE.links.email && (
-                    <a
-                      href={buildGmailComposeUrl(PROFILE.links.email, {
-                        subject: fields.subject || 'Portfolio Inquiry',
-                        body: [
-                          fields.fullName ? `From: ${fields.fullName}` : '',
-                          fields.email ? `Email: ${fields.email}` : '',
-                          fields.company ? `Company: ${fields.company}` : '',
-                          '',
-                          fields.message || '',
-                        ]
-                          .filter(Boolean)
-                          .join('\n'),
-                      })}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cursor="interactive"
-                      className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl border border-cyan-neon/45 bg-cyan-neon/10 text-cyan-neon font-mono text-xs font-semibold hover:bg-cyan-neon hover:text-obsidian transition-colors"
-                    >
-                      <Mail className="w-4 h-4" />
-                      <span>Send via Gmail</span>
-                    </a>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  data-cursor="interactive"
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-lime-neon text-obsidian font-display font-bold text-sm tracking-tight shadow-brutal transition-all hover:bg-white disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Sending Message...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Send Message</span>
+                    </>
                   )}
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    data-cursor="interactive"
-                    className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-lime-neon text-obsidian font-display font-bold text-sm tracking-tight shadow-brutal transition-all hover:bg-white disabled:opacity-60 disabled:cursor-not-allowed"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Sending Message...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-4 h-4" />
-                        <span>Send Message</span>
-                      </>
-                    )}
-                  </button>
-                </div>
+                </button>
               </div>
             </form>
           </motion.div>
