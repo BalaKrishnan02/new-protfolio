@@ -482,24 +482,53 @@ export function ContactSection() {
                   Protected by honeypot & validation checks
                 </span>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  data-cursor="interactive"
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-lime-neon text-obsidian font-display font-bold text-sm tracking-tight shadow-brutal transition-all hover:bg-white disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Sending Message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Send Message</span>
-                    </>
+                <div className="flex flex-wrap items-center gap-3">
+                  {PROFILE.links.email && (
+                    <a
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                        PROFILE.links.email
+                      )}&su=${encodeURIComponent(
+                        fields.subject || 'Portfolio Inquiry'
+                      )}&body=${encodeURIComponent(
+                        [
+                          fields.fullName ? `From: ${fields.fullName}` : '',
+                          fields.email ? `Email: ${fields.email}` : '',
+                          fields.company ? `Company: ${fields.company}` : '',
+                          '',
+                          fields.message || '',
+                        ]
+                          .filter(Boolean)
+                          .join('\n')
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor="interactive"
+                      className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl border border-cyan-neon/45 bg-cyan-neon/10 text-cyan-neon font-mono text-xs font-semibold hover:bg-cyan-neon hover:text-obsidian transition-colors"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Send via Gmail</span>
+                    </a>
                   )}
-                </button>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    data-cursor="interactive"
+                    className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-lime-neon text-obsidian font-display font-bold text-sm tracking-tight shadow-brutal transition-all hover:bg-white disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Sending Message...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" />
+                        <span>Send Message</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </form>
           </motion.div>

@@ -99,25 +99,15 @@ export function Navbar({ activeSection, onOpenResume }) {
           })}
         </ul>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onOpenResume}
-            data-cursor="interactive"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-cyan-neon/45 bg-cyan-neon/10 text-cyan-neon font-mono text-xs font-semibold hover:bg-cyan-neon hover:text-obsidian transition-colors"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Resume</span>
-          </button>
-
+        {/* Mobile Menu Trigger */}
+        <div className="md:hidden flex items-center">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden p-2 rounded-xl border border-white/15 bg-charcoal-900 text-white"
+            className="p-2 rounded-xl border border-white/15 bg-charcoal-900 text-white"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

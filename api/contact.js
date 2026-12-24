@@ -32,9 +32,9 @@ export default async function handler(req, res) {
     !email ||
     !EMAIL_REGEX.test(String(email).trim()) ||
     !subject ||
-    String(subject).trim().length < 3 ||
+    String(subject).trim().length < 2 ||
     !message ||
-    String(message).trim().length < 15
+    String(message).trim().length < 3
   ) {
     return res.status(400).json({
       delivered: false,

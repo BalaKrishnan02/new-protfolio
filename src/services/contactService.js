@@ -20,12 +20,12 @@ export function validateContactForm(fields) {
     errors.email = 'Please provide a valid email address.';
   }
 
-  if (subject.length < 3) {
-    errors.subject = 'Please add a clear subject (at least 3 characters).';
+  if (subject.length < 2) {
+    errors.subject = 'Please add a subject (at least 2 characters).';
   }
 
-  if (message.length < 15) {
-    errors.message = 'Message should be at least 15 characters so I can respond properly.';
+  if (message.length < 3) {
+    errors.message = 'Please enter your message (at least 3 characters).';
   }
 
   return errors;
@@ -155,7 +155,6 @@ export async function submitContactMessage(payload) {
         subject: sanitizedBody.subject,
         message: sanitizedBody.message,
         _subject: `[Portfolio] ${sanitizedBody.subject} — ${sanitizedBody.fullName}`,
-        _replyto: sanitizedBody.email,
         _template: 'table',
         _captcha: 'false',
         _honey: sanitizedBody.honeypot,
