@@ -11,6 +11,7 @@ import {
   Mail,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
+import { buildGmailComposeUrl } from '../utils/email';
 
 const LINE_VARIANTS = {
   hidden: { opacity: 0, y: 20 },
@@ -153,8 +154,10 @@ export function HeroSection({ onOpenResume, onScrollToProjects }) {
 
               {PROFILE.links.email && (
                 <a
-                  href={`mailto:${PROFILE.links.email}`}
-                  title={PROFILE.links.email}
+                  href={buildGmailComposeUrl(PROFILE.links.email)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`Send email to ${PROFILE.links.email}`}
                   data-cursor="interactive"
                   className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl border border-cyan-neon/35 bg-cyan-neon/10 text-cyan-neon hover:bg-cyan-neon hover:text-obsidian font-mono text-xs uppercase tracking-wider transition-colors"
                 >

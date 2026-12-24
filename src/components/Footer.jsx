@@ -1,6 +1,7 @@
 import { Github, Linkedin, Mail, FileText, ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { fastScrollToSection } from '../utils/scroll';
+import { buildGmailComposeUrl } from '../utils/email';
 
 export function Footer({ onOpenResume }) {
   const currentYear = new Date().getFullYear();
@@ -66,12 +67,15 @@ export function Footer({ onOpenResume }) {
 
             {PROFILE.links.email ? (
               <a
-                href={`mailto:${PROFILE.links.email}`}
+                href={buildGmailComposeUrl(PROFILE.links.email)}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-cursor="interactive"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-white/10 bg-charcoal-900 text-xs font-mono text-zinc-200 hover:border-lime-neon/50 hover:text-lime-neon transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-white/10 bg-charcoal-900 text-xs font-mono text-zinc-200 underline decoration-lime-neon/50 underline-offset-4 hover:border-lime-neon/50 hover:text-lime-neon transition-colors"
               >
                 <Mail className="w-4 h-4 text-lime-neon" />
                 <span>{PROFILE.links.email}</span>
+                <ArrowUpRight className="w-3 h-3" />
               </a>
             ) : (
               <a

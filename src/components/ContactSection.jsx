@@ -16,6 +16,7 @@ import {
   Info,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
+import { buildGmailComposeUrl } from '../utils/email';
 import {
   getConfiguredContactChannel,
   submitContactMessage,
@@ -153,17 +154,25 @@ export function ContactSection() {
                 {PROFILE.links.email ? (
                   <div className="rounded-xl border border-white/10 bg-charcoal-950/80 p-3.5 space-y-3 hover:border-lime-neon/45 transition-colors">
                     <a
-                      href={`mailto:${PROFILE.links.email}`}
+                      href={buildGmailComposeUrl(PROFILE.links.email, {
+                        subject: fields.subject,
+                        body: fields.message,
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       data-cursor="interactive"
                       className="flex items-center gap-3 group"
                     >
                       <Mail className="w-4 h-4 text-lime-neon shrink-0" />
                       <div className="min-w-0 flex-1">
-                        <p className="font-mono text-[10px] uppercase text-muted-500">Email</p>
-                        <p className="text-xs sm:text-sm text-white group-hover:text-lime-neon transition-colors truncate">
+                        <p className="font-mono text-[10px] uppercase text-muted-500">
+                          Click Email to Send Message
+                        </p>
+                        <p className="text-xs sm:text-sm text-white underline decoration-lime-neon/50 underline-offset-4 group-hover:text-lime-neon transition-colors truncate">
                           {PROFILE.links.email}
                         </p>
                       </div>
+                      <ExternalLink className="w-3.5 h-3.5 text-muted-500 group-hover:text-lime-neon shrink-0" />
                     </a>
 
                     <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
@@ -192,20 +201,12 @@ export function ContactSection() {
                       </button>
 
                       <a
-                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-                          PROFILE.links.email
-                        )}${
-                          fields.subject ? `&su=${encodeURIComponent(fields.subject)}` : ''
-                        }${
-                          fields.message ? `&body=${encodeURIComponent(fields.message)}` : ''
-                        }`}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={`mailto:${PROFILE.links.email}`}
                         data-cursor="interactive"
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-cyan-neon/40 bg-cyan-neon/10 font-mono text-[11px] text-cyan-neon hover:bg-cyan-neon hover:text-obsidian transition-colors"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/15 bg-charcoal-900 font-mono text-[11px] text-zinc-200 hover:border-cyan-neon/60 hover:text-cyan-neon transition-colors"
                       >
-                        <ExternalLink className="w-3 h-3" />
-                        <span>Open in Gmail</span>
+                        <Mail className="w-3 h-3" />
+                        <span>Mail App</span>
                       </a>
                     </div>
                   </div>
@@ -485,12 +486,9 @@ export function ContactSection() {
                 <div className="flex flex-wrap items-center gap-3">
                   {PROFILE.links.email && (
                     <a
-                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-                        PROFILE.links.email
-                      )}&su=${encodeURIComponent(
-                        fields.subject || 'Portfolio Inquiry'
-                      )}&body=${encodeURIComponent(
-                        [
+                      href={buildGmailComposeUrl(PROFILE.links.email, {
+                        subject: fields.subject || 'Portfolio Inquiry',
+                        body: [
                           fields.fullName ? `From: ${fields.fullName}` : '',
                           fields.email ? `Email: ${fields.email}` : '',
                           fields.company ? `Company: ${fields.company}` : '',
@@ -498,8 +496,8 @@ export function ContactSection() {
                           fields.message || '',
                         ]
                           .filter(Boolean)
-                          .join('\n')
-                      )}`}
+                          .join('\n'),
+                      })}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cursor="interactive"
