@@ -165,7 +165,7 @@ export function Navbar({ activeSection, onOpenResume }) {
                 className="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-cyan-neon/45 bg-cyan-neon/10 text-cyan-neon font-mono text-sm font-semibold"
               >
                 <FileText className="w-4 h-4" />
-                <span>Preview & Download Resume</span>
+                <span>Preview Resume</span>
               </button>
             </div>
           </motion.div>

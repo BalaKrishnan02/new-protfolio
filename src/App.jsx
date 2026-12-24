@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { fastScrollToSection } from './utils/scroll';
-import { resolveAvailableResumeUrl } from './utils/resume';
 import { Navbar } from './components/Navbar';
 import { CustomCursor } from './components/CustomCursor';
 import { HeroSection } from './components/HeroSection';
@@ -57,20 +56,6 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  const handleDownloadResume = useCallback(async () => {
-    const resumeUrl = await resolveAvailableResumeUrl();
-    if (resumeUrl) {
-      const anchor = document.createElement('a');
-      anchor.href = resumeUrl;
-      anchor.download = 'Balakrishnan_S_Resume.pdf';
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      return;
-    }
-    setResumeOpen(true);
-  }, []);
-
   const handleScrollToProjects = useCallback(() => {
     fastScrollToSection('projects', 72);
   }, []);
@@ -95,7 +80,6 @@ export default function App() {
         <main id="main-content">
           <HeroSection
             onOpenResume={() => setResumeOpen(true)}
-            onDownloadResume={handleDownloadResume}
             onScrollToProjects={handleScrollToProjects}
           />
 

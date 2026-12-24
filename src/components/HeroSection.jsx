@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowDownRight,
-  Download,
   Eye,
   GraduationCap,
   Briefcase,
@@ -26,7 +25,7 @@ const LINE_VARIANTS = {
   }),
 };
 
-export function HeroSection({ onOpenResume, onDownloadResume, onScrollToProjects }) {
+export function HeroSection({ onOpenResume, onScrollToProjects }) {
   const [photoError, setPhotoError] = useState(false);
 
   return (
@@ -133,29 +132,19 @@ export function HeroSection({ onOpenResume, onDownloadResume, onScrollToProjects
             >
               <button
                 type="button"
-                onClick={onDownloadResume}
+                onClick={onScrollToProjects}
                 data-cursor="interactive"
                 className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-lime-neon text-obsidian font-display font-bold text-sm sm:text-base tracking-tight border border-lime-neon shadow-brutal transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:border-white active:translate-y-0"
               >
-                <Download className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
-                <span>Download Resume</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onScrollToProjects}
-                data-cursor="interactive"
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-charcoal-900 text-white font-display font-semibold text-sm sm:text-base tracking-tight border border-white/15 hover:border-cyan-neon/60 hover:bg-charcoal-800 transition-all duration-200 hover:-translate-y-0.5"
-              >
                 <span>View Projects</span>
-                <ArrowDownRight className="w-4 h-4 text-cyan-neon transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </button>
 
               <button
                 type="button"
                 onClick={onOpenResume}
                 data-cursor="interactive"
-                className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl border border-white/10 bg-charcoal-950/80 text-muted-400 hover:text-white hover:border-white/25 font-mono text-xs uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-white/15 bg-charcoal-900 text-white hover:border-lime-neon/60 hover:text-lime-neon font-display font-semibold text-sm sm:text-base tracking-tight transition-all duration-200 hover:-translate-y-0.5"
                 aria-label="Preview Resume in Modal"
               >
                 <Eye className="w-4 h-4 text-lime-neon" />

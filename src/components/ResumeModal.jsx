@@ -141,8 +141,7 @@ export function ResumeModal({ isOpen, onClose }) {
                         <code className="text-cyan-neon font-mono">
                           Balakrishnan_S_ATS_Resume_Updated_Zidio.pdf
                         </code>
-                        . Once placed there, both the Hero <strong>Download Resume</strong> button
-                        and this modal will stream and download your PDF automatically.
+                        . Once placed there, this modal will stream and preview your PDF automatically.
                       </p>
                     </div>
                   </div>
