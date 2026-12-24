@@ -163,15 +163,19 @@ export async function submitContactMessage(payload) {
     });
 
     const data = await res.json().catch(() => ({}));
-    const confirmed = res.ok && (data.success === true || data.success === 'true');
+    const msg = String(data.message || '');
 
+    if (msg.toLowerCase().includes('activat')) {
+      return {
+        provider: 'FormSubmit',
+        confirmed: false,
+        activationRequired: true,
+        recipient: channel.recipient,
+      };
+    }
+
+    const confirmed = res.ok && (data.success === true || data.success === 'true');
     if (!confirmed) {
-      const msg = String(data.message || '');
-      if (msg.toLowerCase().includes('activat')) {
-        throw new Error(
-          `One-time activation needed: FormSubmit sent an activation link to ${channel.recipient}. Open that email, click "Activate Form", and submit again.`
-        );
-      }
       throw new Error(
         msg || 'FormSubmit could not confirm email delivery. Please verify and try again.'
       );

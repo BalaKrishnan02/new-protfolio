@@ -10,6 +10,10 @@ import {
   Github,
   Linkedin,
   Lock,
+  Copy,
+  Check,
+  ExternalLink,
+  Info,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import {
@@ -33,6 +37,7 @@ export function ContactSection() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: 'idle', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const mountedAtRef = useRef(Date.now());
   const lastSubmittedAtRef = useRef(0);
@@ -89,13 +94,18 @@ export function ContactSection() {
         elapsedMs: Date.now() - mountedAtRef.current,
       });
 
-      if (result.confirmed) {
+      if (result.activationRequired) {
+        setStatus({
+          type: 'info',
+          message: `One-time activation email sent by FormSubmit to ${result.recipient}. Open that Gmail inbox (also check Spam), click "Activate Form" once, then click Send Message again so your inquiry delivers.`,
+        });
+      } else if (result.confirmed) {
         lastSubmittedAtRef.current = Date.now();
         setFields(INITIAL_FIELDS);
         setErrors({});
         setStatus({
           type: 'success',
-          message: `Message confirmed and delivered via ${result.provider}. Thank you for reaching out—I will get back to you soon.`,
+          message: `Message confirmed and delivered to ${PROFILE.links.email || 'inbox'} via ${result.provider}. Thank you for reaching out!`,
         });
       }
     } catch (err) {
@@ -141,17 +151,64 @@ export function ContactSection() {
 
               <div className="space-y-3 pt-2 border-t border-white/10">
                 {PROFILE.links.email ? (
-                  <a
-                    href={`mailto:${PROFILE.links.email}`}
-                    data-cursor="interactive"
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-charcoal-950/80 p-3.5 hover:border-lime-neon/50 transition-colors"
-                  >
-                    <Mail className="w-4 h-4 text-lime-neon shrink-0" />
-                    <div className="min-w-0">
-                      <p className="font-mono text-[10px] uppercase text-muted-500">Email</p>
-                      <p className="text-xs sm:text-sm text-white truncate">{PROFILE.links.email}</p>
+                  <div className="rounded-xl border border-white/10 bg-charcoal-950/80 p-3.5 space-y-3 hover:border-lime-neon/45 transition-colors">
+                    <a
+                      href={`mailto:${PROFILE.links.email}`}
+                      data-cursor="interactive"
+                      className="flex items-center gap-3 group"
+                    >
+                      <Mail className="w-4 h-4 text-lime-neon shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <p className="font-mono text-[10px] uppercase text-muted-500">Email</p>
+                        <p className="text-xs sm:text-sm text-white group-hover:text-lime-neon transition-colors truncate">
+                          {PROFILE.links.email}
+                        </p>
+                      </div>
+                    </a>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard?.writeText(PROFILE.links.email).then(() => {
+                            setCopiedEmail(true);
+                            setTimeout(() => setCopiedEmail(false), 2000);
+                          });
+                        }}
+                        data-cursor="interactive"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/15 bg-charcoal-900 font-mono text-[11px] text-zinc-200 hover:border-lime-neon/60 hover:text-lime-neon transition-colors"
+                      >
+                        {copiedEmail ? (
+                          <>
+                            <Check className="w-3 h-3 text-lime-neon" />
+                            <span className="text-lime-neon">Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3 h-3" />
+                            <span>Copy Email</span>
+                          </>
+                        )}
+                      </button>
+
+                      <a
+                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                          PROFILE.links.email
+                        )}${
+                          fields.subject ? `&su=${encodeURIComponent(fields.subject)}` : ''
+                        }${
+                          fields.message ? `&body=${encodeURIComponent(fields.message)}` : ''
+                        }`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor="interactive"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-cyan-neon/40 bg-cyan-neon/10 font-mono text-[11px] text-cyan-neon hover:bg-cyan-neon hover:text-obsidian transition-colors"
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                        <span>Open in Gmail</span>
+                      </a>
                     </div>
-                  </a>
+                  </div>
                 ) : (
                   <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-charcoal-950/80 p-3.5">
                     <Mail className="w-4 h-4 text-muted-500 shrink-0" />
@@ -395,6 +452,16 @@ export function ContactSection() {
                   className="rounded-xl border border-lime-neon/45 bg-lime-neon/10 p-4 flex items-start gap-3 text-sm text-lime-neon"
                 >
                   <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
+                  <span>{status.message}</span>
+                </div>
+              )}
+
+              {status.type === 'info' && (
+                <div
+                  role="status"
+                  className="rounded-xl border border-cyan-neon/50 bg-cyan-neon/10 p-4 flex items-start gap-3 text-sm text-cyan-neon"
+                >
+                  <Info className="w-5 h-5 shrink-0 mt-0.5" />
                   <span>{status.message}</span>
                 </div>
               )}

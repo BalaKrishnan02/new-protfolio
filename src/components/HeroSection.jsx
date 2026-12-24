@@ -9,6 +9,7 @@ import {
   Layers,
   Terminal,
   Sparkles,
+  Mail,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
@@ -160,6 +161,18 @@ export function HeroSection({ onOpenResume, onDownloadResume, onScrollToProjects
                 <Eye className="w-4 h-4 text-lime-neon" />
                 <span>Preview CV</span>
               </button>
+
+              {PROFILE.links.email && (
+                <a
+                  href={`mailto:${PROFILE.links.email}`}
+                  title={PROFILE.links.email}
+                  data-cursor="interactive"
+                  className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl border border-cyan-neon/35 bg-cyan-neon/10 text-cyan-neon hover:bg-cyan-neon hover:text-obsidian font-mono text-xs uppercase tracking-wider transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>Email Me</span>
+                </a>
+              )}
             </motion.div>
 
             {/* Bento Info Strip (Strictly verified facts) */}

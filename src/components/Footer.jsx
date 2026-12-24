@@ -70,8 +70,8 @@ export function Footer({ onOpenResume }) {
                 data-cursor="interactive"
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-white/10 bg-charcoal-900 text-xs font-mono text-zinc-200 hover:border-lime-neon/50 hover:text-lime-neon transition-colors"
               >
-                <Mail className="w-4 h-4" />
-                <span>Email</span>
+                <Mail className="w-4 h-4 text-lime-neon" />
+                <span>{PROFILE.links.email}</span>
               </a>
             ) : (
               <a
