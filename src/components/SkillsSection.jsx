@@ -112,7 +112,6 @@ export function SkillsSection() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
           <div className="flex-1 [&>div]:mb-0">
             <SectionHeading
-              index="01"
               eyebrow="Technical Matrix"
               title="Engineering Capabilities & Stack"
               subtitle="Organized across eight core software engineering domains—focusing on verified capabilities, architectural clarity, and real production workflows."
@@ -193,14 +192,7 @@ export function SkillsSection() {
                 {/* Header */}
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div>
-                    <span
-                      className={`font-mono text-[11px] tracking-widest uppercase ${
-                        isCyan ? 'text-cyan-neon' : 'text-lime-neon'
-                      }`}
-                    >
-                      {category.code}
-                    </span>
-                    <h3 className="mt-1 font-display text-xl font-bold text-white">
+                    <h3 className="font-display text-xl font-bold text-white">
                       {category.title}
                     </h3>
                   </div>

@@ -132,7 +132,6 @@ export function ProjectCoverflow({ onSelectProject }) {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
           <div className="flex-1 [&>div]:mb-0">
             <SectionHeading
-              index="02"
               eyebrow="3D Coverflow Showcase"
               title="Selected Engineering Builds"
               subtitle="Drag, swipe, click side cards, or use keyboard arrows to cycle through six production-structured software systems in 3D perspective."

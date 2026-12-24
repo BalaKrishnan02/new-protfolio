@@ -34,6 +34,11 @@
     font-family: 'JetBrains Mono', ui-monospace, monospace;
   }
 
+  input,
+  textarea {
+    caret-color: #c8ff00;
+  }
+
   /* Custom dark scrollbar */
   ::-webkit-scrollbar {
     width: 8px;

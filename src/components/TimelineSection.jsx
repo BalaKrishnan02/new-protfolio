@@ -24,7 +24,6 @@ export function TimelineSection() {
     <section id="experience" className="relative py-20 lg:py-28 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="04"
           eyebrow="Background & Trajectory"
           title="Education & Engineering Experience"
           subtitle="Academic foundations in Information Technology paired with hands-on frontend internship delivery, hackathon sprints, and technical project building."

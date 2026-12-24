@@ -6,7 +6,6 @@ export const SKILL_CATEGORIES = [
   {
     id: 'frontend',
     title: 'Frontend Development',
-    code: '01 / UI SYSTEMS',
     accent: 'lime',
     icon: 'Layout',
     summary:
@@ -37,7 +36,6 @@ export const SKILL_CATEGORIES = [
   {
     id: 'backend',
     title: 'Backend Development',
-    code: '02 / SERVER LOGIC',
     accent: 'cyan',
     icon: 'Server',
     summary:
@@ -63,7 +61,6 @@ export const SKILL_CATEGORIES = [
   {
     id: 'languages',
     title: 'Programming Languages',
-    code: '03 / CORE SYNTAX',
     accent: 'lime',
     icon: 'Terminal',
     summary:
@@ -94,7 +91,6 @@ export const SKILL_CATEGORIES = [
   {
     id: 'database',
     title: 'Database Management',
-    code: '04 / PERSISTENCE',
     accent: 'cyan',
     icon: 'Database',
     summary:
@@ -120,7 +116,6 @@ export const SKILL_CATEGORIES = [
   {
     id: 'cloud',
     title: 'Cloud Technologies',
-    code: '05 / DEPLOYMENT',
     accent: 'lime',
     icon: 'Cloud',
     summary:
@@ -146,7 +141,6 @@ export const SKILL_CATEGORIES = [
   {
     id: 'tools',
     title: 'Development Tools',
-    code: '06 / WORKFLOW',
     accent: 'cyan',
     icon: 'Wrench',
     summary:
@@ -172,7 +166,6 @@ export const SKILL_CATEGORIES = [
   {
     id: 'api',
     title: 'API Integration',
-    code: '07 / CONNECTIVITY',
     accent: 'lime',
     icon: 'Cable',
     summary:
@@ -198,7 +191,6 @@ export const SKILL_CATEGORIES = [
   {
     id: 'practices',
     title: 'Software Development Practices',
-    code: '08 / ENGINEERING',
     accent: 'cyan',
     icon: 'Compass',
     summary:

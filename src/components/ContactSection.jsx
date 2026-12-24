@@ -123,7 +123,6 @@ export function ContactSection() {
     <section id="contact" className="relative py-20 lg:py-28 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="06"
           eyebrow="Direct Inquiry"
           title="Let’s Build Something Impactful"
           subtitle="Open to software engineering internships, entry-level SDE roles, and freelance frontend/full-stack product builds. Messages are dispatched only via verified delivery channels."
@@ -288,6 +287,7 @@ export function ContactSection() {
             <form
               onSubmit={handleSubmit}
               noValidate
+              data-contact-box="true"
               className="glass-panel brutal-card rounded-2xl p-6 sm:p-8 space-y-5"
             >
               {/* Honeypot field hidden from human visitors & screen readers */}

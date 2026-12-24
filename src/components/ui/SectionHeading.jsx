@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-export function SectionHeading({ index, eyebrow, title, subtitle, accent = 'lime' }) {
+export function SectionHeading({ eyebrow, title, subtitle, accent = 'lime' }) {
   const accentText = accent === 'cyan' ? 'text-cyan-neon' : 'text-lime-neon';
   const accentBorder = accent === 'cyan' ? 'border-cyan-neon/35 bg-cyan-neon/10' : 'border-lime-neon/35 bg-lime-neon/10';
 
@@ -14,10 +14,8 @@ export function SectionHeading({ index, eyebrow, title, subtitle, accent = 'lime
     >
       <div className="flex flex-wrap items-center gap-3 mb-4">
         <span
-          className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono text-xs tracking-widest uppercase ${accentBorder} ${accentText}`}
+          className={`inline-flex items-center px-3 py-1 rounded-full border font-mono text-xs tracking-widest uppercase ${accentBorder} ${accentText}`}
         >
-          <span className="font-bold">{index}</span>
-          <span className="opacity-50">//</span>
           <span>{eyebrow}</span>
         </span>
         <div className="hidden sm:block h-px flex-1 max-w-[140px] bg-gradient-to-r from-white/20 to-transparent" />

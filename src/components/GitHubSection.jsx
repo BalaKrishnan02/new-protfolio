@@ -72,7 +72,6 @@ export function GitHubSection() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
           <div className="flex-1 [&>div]:mb-0">
             <SectionHeading
-              index="03"
               eyebrow="Open Source Telemetry"
               title="GitHub Engineering Activity"
               subtitle="Live repository metadata, language distribution, public event heatmap, and recent engineering commits pulled directly from the GitHub REST API."

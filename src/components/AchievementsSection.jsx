@@ -31,7 +31,6 @@ export function AchievementsSection({ onOpenCertificate }) {
     <section id="achievements" className="relative py-20 lg:py-28 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="05"
           eyebrow="Credentials & Honors"
           title="Achievements & Certifications"
           subtitle="Hackathon awards, internship credentials, technical workshops, certifications, and academic accomplishments with interactive certificate & PDF previews."
